@@ -1,0 +1,83 @@
+:root {
+  --bg-base:      #0a0a0a;
+  --bg-surface:   #111111;
+  --bg-raised:    #1a1a1a;
+  --bg-hover:     #222222;
+  --border:       #2a2a2a;
+  --border-bright:#3a3a3a;
+
+  --amber:        #f5a623;
+  --amber-dim:    #c27f0e;
+  --amber-glow:   rgba(245,166,35,0.15);
+  --red:          #e05252;
+  --green:        #4caf7d;
+  --blue:         #4a9eff;
+
+  --text-primary: #e8e8e8;
+  --text-secondary:#888888;
+  --text-muted:   #555555;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono:    'IBM Plex Mono', monospace;
+  --font-sans:    'IBM Plex Sans', sans-serif;
+
+  --radius:       4px;
+  --transition:   150ms ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+/* Links */
+a { color: var(--amber); text-decoration: none; }
+a:hover { color: #fff; }
+
+/* Utility */
+.mono { font-family: var(--font-mono); }
+.text-amber { color: var(--amber); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+@keyframes flashExtended {
+  0%   { background: var(--amber-glow); color: var(--amber); }
+  100% { background: transparent; color: var(--text-secondary); }
+}
+@keyframes ticker {
+  0%   { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fade-in { animation: fadeIn 0.3s ease both; }
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
